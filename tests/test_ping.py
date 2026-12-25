@@ -80,12 +80,12 @@ class PingTests(unittest.TestCase):
             def code(self):
                 return grpc.StatusCode.DEADLINE_EXCEEDED
             def details(self):
-                return "no matching trace within five seconds"
+                return "no reply from the contact within 5 seconds"
         self.client.ping.side_effect = Deadline()
         code, out, err = self.run_cli("contacts", "ping", "Repeater")
         self.assertEqual(code, 2)
         self.assertEqual(out, "")
-        self.assertIn("five seconds", err)
+        self.assertIn("5 seconds", err)
 
     def test_client_typed_rpc_deadline(self):
         client = Client.__new__(Client)
