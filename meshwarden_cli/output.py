@@ -106,6 +106,9 @@ def message_to_dict(m) -> dict[str, Any]:
         "snr": m.snr,
         "acked": m.acked,
         "origin": m.origin,
+        "sender_timestamp": m.sender_timestamp,
+        "sender_prefix": m.sender_prefix,
+        "sender_name": m.sender_name,
     }
 
 
@@ -197,6 +200,19 @@ def print_conversations(conversations: list[dict[str, Any]], as_json: bool) -> N
         )
 
 
+def message_time(m) -> int:
+    """When the message happened.
+
+    MeshCore stamps each message with the sender's clock (for a room server
+    post, the room server's clock when it stored the post). Room servers
+    replay their history, so receipt time is not when the post was written.
+    A sender clock ahead of our receipt time is wrong; fall back to it.
+    """
+    if m.sender_timestamp and m.sender_timestamp <= m.ts + 300:
+        return m.sender_timestamp
+    return m.ts
+
+
 def print_messages(messages: Iterable, as_json: bool, total: int | None = None) -> None:
     rows = list(messages)
     if as_json:
@@ -211,13 +227,16 @@ def print_messages(messages: Iterable, as_json: bool, total: int | None = None) 
         print(f"# showing {len(rows)} of {total}")
     print(f"{'WHEN':<20} {'DIR':<3} {'PEER/CH':<14} {'TEXT'}")
     for m in rows:
-        when = fmt_ts(m.ts)
+        when = fmt_ts(message_time(m))
         direction = "<<" if m.direction == "in" else ">>"
         if m.scope == "channel":
             target = m.channel_name or f"#{m.channel_idx}"
         else:
             target = m.peer or "-"
         text = m.text.replace("\n", " ")
+        sender = m.sender_name or m.sender_prefix
+        if sender:
+            text = f"[{sender}] {text}"
         print(f"{when:<20} {direction:<3} {target:<14} {text}")
 
 

@@ -140,6 +140,31 @@ class MeshCoreDaemonStub:
                 request_serializer=meshcored__pb2.BackfillMessageChannelsRequest.SerializeToString,
                 response_deserializer=meshcored__pb2.BackfillMessageChannelsResponse.FromString,
                 _registered_method=True)
+        self.ListFavorites = channel.unary_unary(
+                '/meshcored.v1.MeshCoreDaemon/ListFavorites',
+                request_serializer=meshcored__pb2.Empty.SerializeToString,
+                response_deserializer=meshcored__pb2.ListFavoritesResponse.FromString,
+                _registered_method=True)
+        self.SetFavorite = channel.unary_unary(
+                '/meshcored.v1.MeshCoreDaemon/SetFavorite',
+                request_serializer=meshcored__pb2.SetFavoriteRequest.SerializeToString,
+                response_deserializer=meshcored__pb2.CommandResult.FromString,
+                _registered_method=True)
+        self.SendRepeaterCommand = channel.unary_unary(
+                '/meshcored.v1.MeshCoreDaemon/SendRepeaterCommand',
+                request_serializer=meshcored__pb2.SendRepeaterCommandRequest.SerializeToString,
+                response_deserializer=meshcored__pb2.CommandResult.FromString,
+                _registered_method=True)
+        self.RoomLogin = channel.unary_unary(
+                '/meshcored.v1.MeshCoreDaemon/RoomLogin',
+                request_serializer=meshcored__pb2.RoomLoginRequest.SerializeToString,
+                response_deserializer=meshcored__pb2.CommandResult.FromString,
+                _registered_method=True)
+        self.RoomLogout = channel.unary_unary(
+                '/meshcored.v1.MeshCoreDaemon/RoomLogout',
+                request_serializer=meshcored__pb2.RoomLogoutRequest.SerializeToString,
+                response_deserializer=meshcored__pb2.CommandResult.FromString,
+                _registered_method=True)
         self.QueryPackets = channel.unary_unary(
                 '/meshcored.v1.MeshCoreDaemon/QueryPackets',
                 request_serializer=meshcored__pb2.QueryPacketsRequest.SerializeToString,
@@ -304,6 +329,40 @@ class MeshCoreDaemonServicer:
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def ListFavorites(self, request, context):
+        """Server-side user preferences (survive a browser reset or a new device)
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def SetFavorite(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def SendRepeaterCommand(self, request, context):
+        """Remote administration of repeaters and room servers. Repeater commands
+        are CLI lines; the reply arrives as an ordinary contact message with
+        txt_type CLI_DATA and is recorded by the daemon like any other message.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def RoomLogin(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def RoomLogout(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
     def QueryPackets(self, request, context):
         """Packet log & statistics
         """
@@ -445,6 +504,31 @@ def add_MeshCoreDaemonServicer_to_server(servicer, server):
                     servicer.BackfillMessageChannels,
                     request_deserializer=meshcored__pb2.BackfillMessageChannelsRequest.FromString,
                     response_serializer=meshcored__pb2.BackfillMessageChannelsResponse.SerializeToString,
+            ),
+            'ListFavorites': grpc.unary_unary_rpc_method_handler(
+                    servicer.ListFavorites,
+                    request_deserializer=meshcored__pb2.Empty.FromString,
+                    response_serializer=meshcored__pb2.ListFavoritesResponse.SerializeToString,
+            ),
+            'SetFavorite': grpc.unary_unary_rpc_method_handler(
+                    servicer.SetFavorite,
+                    request_deserializer=meshcored__pb2.SetFavoriteRequest.FromString,
+                    response_serializer=meshcored__pb2.CommandResult.SerializeToString,
+            ),
+            'SendRepeaterCommand': grpc.unary_unary_rpc_method_handler(
+                    servicer.SendRepeaterCommand,
+                    request_deserializer=meshcored__pb2.SendRepeaterCommandRequest.FromString,
+                    response_serializer=meshcored__pb2.CommandResult.SerializeToString,
+            ),
+            'RoomLogin': grpc.unary_unary_rpc_method_handler(
+                    servicer.RoomLogin,
+                    request_deserializer=meshcored__pb2.RoomLoginRequest.FromString,
+                    response_serializer=meshcored__pb2.CommandResult.SerializeToString,
+            ),
+            'RoomLogout': grpc.unary_unary_rpc_method_handler(
+                    servicer.RoomLogout,
+                    request_deserializer=meshcored__pb2.RoomLogoutRequest.FromString,
+                    response_serializer=meshcored__pb2.CommandResult.SerializeToString,
             ),
             'QueryPackets': grpc.unary_unary_rpc_method_handler(
                     servicer.QueryPackets,
@@ -1040,6 +1124,141 @@ class MeshCoreDaemon:
             '/meshcored.v1.MeshCoreDaemon/BackfillMessageChannels',
             meshcored__pb2.BackfillMessageChannelsRequest.SerializeToString,
             meshcored__pb2.BackfillMessageChannelsResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def ListFavorites(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/meshcored.v1.MeshCoreDaemon/ListFavorites',
+            meshcored__pb2.Empty.SerializeToString,
+            meshcored__pb2.ListFavoritesResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def SetFavorite(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/meshcored.v1.MeshCoreDaemon/SetFavorite',
+            meshcored__pb2.SetFavoriteRequest.SerializeToString,
+            meshcored__pb2.CommandResult.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def SendRepeaterCommand(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/meshcored.v1.MeshCoreDaemon/SendRepeaterCommand',
+            meshcored__pb2.SendRepeaterCommandRequest.SerializeToString,
+            meshcored__pb2.CommandResult.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def RoomLogin(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/meshcored.v1.MeshCoreDaemon/RoomLogin',
+            meshcored__pb2.RoomLoginRequest.SerializeToString,
+            meshcored__pb2.CommandResult.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def RoomLogout(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/meshcored.v1.MeshCoreDaemon/RoomLogout',
+            meshcored__pb2.RoomLogoutRequest.SerializeToString,
+            meshcored__pb2.CommandResult.FromString,
             options,
             channel_credentials,
             insecure,

@@ -82,6 +82,27 @@ class MessagesTests(unittest.TestCase):
         message = json.loads(out)["messages"][0]
         self.assertEqual((message["channel_id"], message["channel_source"]), (3, "decrypted"))
 
+    def test_room_post_shows_sender_and_post_time(self):
+        self.client.list_messages.return_value = pb.ListMessagesResponse(total=1, messages=[
+            pb.MessageRecord(scope="contact", peer="123abc", direction="in", ts=1798312997,
+                             sender_timestamp=1793124884, sender_prefix="a1b2c3d4",
+                             sender_name="Ann", text="Hobby"),
+        ])
+        code, out, err = self.run_cli("messages", "read", "Room")
+        self.assertEqual((code, err), (0, ""))
+        self.assertIn("[Ann] Hobby", out)
+        self.assertIn("2026-10-27T18:14:44Z", out)
+
+        self.client.list_messages.return_value = pb.ListMessagesResponse(total=1, messages=[
+            pb.MessageRecord(scope="contact", peer="123abc", direction="in", ts=1798312997,
+                             sender_timestamp=1798312997 + 28 * 3600, sender_prefix="a1b2c3d4",
+                             text="Hobby"),
+        ])
+        code, out, err = self.run_cli("messages", "read", "Room")
+        self.assertEqual((code, err), (0, ""))
+        self.assertIn("[a1b2c3d4] Hobby", out)
+        self.assertIn("2026-12-26T19:23:17Z", out)
+
     def test_channels_bare_lists_and_backfill_passes_secrets(self):
         self.assertEqual(self.run_cli("channels")[0], 0)
         self.client.list_channels.assert_called_once()

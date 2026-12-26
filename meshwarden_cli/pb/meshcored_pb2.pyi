@@ -215,7 +215,7 @@ class ListMessagesRequest(_message.Message):
     def __init__(self, peer: _Optional[str] = ..., channel_idx: _Optional[int] = ..., direction: _Optional[str] = ..., after_ts: _Optional[int] = ..., before_ts: _Optional[int] = ..., limit: _Optional[int] = ..., offset: _Optional[int] = ..., channel_id: _Optional[int] = ...) -> None: ...
 
 class MessageRecord(_message.Message):
-    __slots__ = ("id", "ts", "direction", "scope", "peer", "channel_idx", "txt_type", "sender_timestamp", "text", "snr", "expected_ack", "acked", "origin", "channel_id", "channel_name", "channel_source")
+    __slots__ = ("id", "ts", "direction", "scope", "peer", "channel_idx", "txt_type", "sender_timestamp", "text", "snr", "expected_ack", "acked", "origin", "channel_id", "channel_name", "channel_source", "sender_prefix", "sender_name")
     ID_FIELD_NUMBER: _ClassVar[int]
     TS_FIELD_NUMBER: _ClassVar[int]
     DIRECTION_FIELD_NUMBER: _ClassVar[int]
@@ -232,6 +232,8 @@ class MessageRecord(_message.Message):
     CHANNEL_ID_FIELD_NUMBER: _ClassVar[int]
     CHANNEL_NAME_FIELD_NUMBER: _ClassVar[int]
     CHANNEL_SOURCE_FIELD_NUMBER: _ClassVar[int]
+    SENDER_PREFIX_FIELD_NUMBER: _ClassVar[int]
+    SENDER_NAME_FIELD_NUMBER: _ClassVar[int]
     id: int
     ts: int
     direction: str
@@ -248,7 +250,9 @@ class MessageRecord(_message.Message):
     channel_id: int
     channel_name: str
     channel_source: str
-    def __init__(self, id: _Optional[int] = ..., ts: _Optional[int] = ..., direction: _Optional[str] = ..., scope: _Optional[str] = ..., peer: _Optional[str] = ..., channel_idx: _Optional[int] = ..., txt_type: _Optional[int] = ..., sender_timestamp: _Optional[int] = ..., text: _Optional[str] = ..., snr: _Optional[float] = ..., expected_ack: _Optional[str] = ..., acked: _Optional[bool] = ..., origin: _Optional[str] = ..., channel_id: _Optional[int] = ..., channel_name: _Optional[str] = ..., channel_source: _Optional[str] = ...) -> None: ...
+    sender_prefix: str
+    sender_name: str
+    def __init__(self, id: _Optional[int] = ..., ts: _Optional[int] = ..., direction: _Optional[str] = ..., scope: _Optional[str] = ..., peer: _Optional[str] = ..., channel_idx: _Optional[int] = ..., txt_type: _Optional[int] = ..., sender_timestamp: _Optional[int] = ..., text: _Optional[str] = ..., snr: _Optional[float] = ..., expected_ack: _Optional[str] = ..., acked: _Optional[bool] = ..., origin: _Optional[str] = ..., channel_id: _Optional[int] = ..., channel_name: _Optional[str] = ..., channel_source: _Optional[str] = ..., sender_prefix: _Optional[str] = ..., sender_name: _Optional[str] = ...) -> None: ...
 
 class ListMessagesResponse(_message.Message):
     __slots__ = ("messages", "total")
@@ -415,6 +419,42 @@ class ListChannelsResponse(_message.Message):
     CHANNELS_FIELD_NUMBER: _ClassVar[int]
     channels: _containers.RepeatedCompositeFieldContainer[ChannelInfo]
     def __init__(self, channels: _Optional[_Iterable[_Union[ChannelInfo, _Mapping]]] = ...) -> None: ...
+
+class ListFavoritesResponse(_message.Message):
+    __slots__ = ("public_keys",)
+    PUBLIC_KEYS_FIELD_NUMBER: _ClassVar[int]
+    public_keys: _containers.RepeatedScalarFieldContainer[str]
+    def __init__(self, public_keys: _Optional[_Iterable[str]] = ...) -> None: ...
+
+class SetFavoriteRequest(_message.Message):
+    __slots__ = ("public_key", "favorite")
+    PUBLIC_KEY_FIELD_NUMBER: _ClassVar[int]
+    FAVORITE_FIELD_NUMBER: _ClassVar[int]
+    public_key: str
+    favorite: bool
+    def __init__(self, public_key: _Optional[str] = ..., favorite: _Optional[bool] = ...) -> None: ...
+
+class SendRepeaterCommandRequest(_message.Message):
+    __slots__ = ("public_key", "command")
+    PUBLIC_KEY_FIELD_NUMBER: _ClassVar[int]
+    COMMAND_FIELD_NUMBER: _ClassVar[int]
+    public_key: str
+    command: str
+    def __init__(self, public_key: _Optional[str] = ..., command: _Optional[str] = ...) -> None: ...
+
+class RoomLoginRequest(_message.Message):
+    __slots__ = ("public_key", "password")
+    PUBLIC_KEY_FIELD_NUMBER: _ClassVar[int]
+    PASSWORD_FIELD_NUMBER: _ClassVar[int]
+    public_key: str
+    password: str
+    def __init__(self, public_key: _Optional[str] = ..., password: _Optional[str] = ...) -> None: ...
+
+class RoomLogoutRequest(_message.Message):
+    __slots__ = ("public_key",)
+    PUBLIC_KEY_FIELD_NUMBER: _ClassVar[int]
+    public_key: str
+    def __init__(self, public_key: _Optional[str] = ...) -> None: ...
 
 class ChannelSecret(_message.Message):
     __slots__ = ("name", "secret")
