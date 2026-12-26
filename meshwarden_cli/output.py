@@ -109,6 +109,10 @@ def message_to_dict(m) -> dict[str, Any]:
         "sender_timestamp": m.sender_timestamp,
         "sender_prefix": m.sender_prefix,
         "sender_name": m.sender_name,
+        "rssi": m.rssi,
+        "path": m.path,
+        "path_hash_mode": m.path_hash_mode,
+        "trip_ms": m.trip_ms,
     }
 
 

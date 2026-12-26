@@ -215,7 +215,7 @@ class ListMessagesRequest(_message.Message):
     def __init__(self, peer: _Optional[str] = ..., channel_idx: _Optional[int] = ..., direction: _Optional[str] = ..., after_ts: _Optional[int] = ..., before_ts: _Optional[int] = ..., limit: _Optional[int] = ..., offset: _Optional[int] = ..., channel_id: _Optional[int] = ...) -> None: ...
 
 class MessageRecord(_message.Message):
-    __slots__ = ("id", "ts", "direction", "scope", "peer", "channel_idx", "txt_type", "sender_timestamp", "text", "snr", "expected_ack", "acked", "origin", "channel_id", "channel_name", "channel_source", "sender_prefix", "sender_name")
+    __slots__ = ("id", "ts", "direction", "scope", "peer", "channel_idx", "txt_type", "sender_timestamp", "text", "snr", "expected_ack", "acked", "origin", "channel_id", "channel_name", "channel_source", "sender_prefix", "sender_name", "rssi", "path", "path_hash_mode", "trip_ms")
     ID_FIELD_NUMBER: _ClassVar[int]
     TS_FIELD_NUMBER: _ClassVar[int]
     DIRECTION_FIELD_NUMBER: _ClassVar[int]
@@ -234,6 +234,10 @@ class MessageRecord(_message.Message):
     CHANNEL_SOURCE_FIELD_NUMBER: _ClassVar[int]
     SENDER_PREFIX_FIELD_NUMBER: _ClassVar[int]
     SENDER_NAME_FIELD_NUMBER: _ClassVar[int]
+    RSSI_FIELD_NUMBER: _ClassVar[int]
+    PATH_FIELD_NUMBER: _ClassVar[int]
+    PATH_HASH_MODE_FIELD_NUMBER: _ClassVar[int]
+    TRIP_MS_FIELD_NUMBER: _ClassVar[int]
     id: int
     ts: int
     direction: str
@@ -252,7 +256,11 @@ class MessageRecord(_message.Message):
     channel_source: str
     sender_prefix: str
     sender_name: str
-    def __init__(self, id: _Optional[int] = ..., ts: _Optional[int] = ..., direction: _Optional[str] = ..., scope: _Optional[str] = ..., peer: _Optional[str] = ..., channel_idx: _Optional[int] = ..., txt_type: _Optional[int] = ..., sender_timestamp: _Optional[int] = ..., text: _Optional[str] = ..., snr: _Optional[float] = ..., expected_ack: _Optional[str] = ..., acked: _Optional[bool] = ..., origin: _Optional[str] = ..., channel_id: _Optional[int] = ..., channel_name: _Optional[str] = ..., channel_source: _Optional[str] = ..., sender_prefix: _Optional[str] = ..., sender_name: _Optional[str] = ...) -> None: ...
+    rssi: float
+    path: str
+    path_hash_mode: int
+    trip_ms: float
+    def __init__(self, id: _Optional[int] = ..., ts: _Optional[int] = ..., direction: _Optional[str] = ..., scope: _Optional[str] = ..., peer: _Optional[str] = ..., channel_idx: _Optional[int] = ..., txt_type: _Optional[int] = ..., sender_timestamp: _Optional[int] = ..., text: _Optional[str] = ..., snr: _Optional[float] = ..., expected_ack: _Optional[str] = ..., acked: _Optional[bool] = ..., origin: _Optional[str] = ..., channel_id: _Optional[int] = ..., channel_name: _Optional[str] = ..., channel_source: _Optional[str] = ..., sender_prefix: _Optional[str] = ..., sender_name: _Optional[str] = ..., rssi: _Optional[float] = ..., path: _Optional[str] = ..., path_hash_mode: _Optional[int] = ..., trip_ms: _Optional[float] = ...) -> None: ...
 
 class ListMessagesResponse(_message.Message):
     __slots__ = ("messages", "total")
@@ -279,7 +287,7 @@ class QueryPacketsRequest(_message.Message):
     def __init__(self, after_ts: _Optional[int] = ..., before_ts: _Optional[int] = ..., payload_type: _Optional[int] = ..., route_type: _Optional[int] = ..., limit: _Optional[int] = ..., offset: _Optional[int] = ...) -> None: ...
 
 class PacketRecord(_message.Message):
-    __slots__ = ("id", "ts", "kind", "snr", "rssi", "route_type", "payload_type", "path_len", "path", "payload_len", "payload_hex")
+    __slots__ = ("id", "ts", "kind", "snr", "rssi", "route_type", "payload_type", "path_len", "path", "payload_len", "payload_hex", "path_hash_size", "transport_code", "scope", "payload_ver")
     ID_FIELD_NUMBER: _ClassVar[int]
     TS_FIELD_NUMBER: _ClassVar[int]
     KIND_FIELD_NUMBER: _ClassVar[int]
@@ -291,6 +299,10 @@ class PacketRecord(_message.Message):
     PATH_FIELD_NUMBER: _ClassVar[int]
     PAYLOAD_LEN_FIELD_NUMBER: _ClassVar[int]
     PAYLOAD_HEX_FIELD_NUMBER: _ClassVar[int]
+    PATH_HASH_SIZE_FIELD_NUMBER: _ClassVar[int]
+    TRANSPORT_CODE_FIELD_NUMBER: _ClassVar[int]
+    SCOPE_FIELD_NUMBER: _ClassVar[int]
+    PAYLOAD_VER_FIELD_NUMBER: _ClassVar[int]
     id: int
     ts: int
     kind: str
@@ -302,7 +314,11 @@ class PacketRecord(_message.Message):
     path: str
     payload_len: int
     payload_hex: str
-    def __init__(self, id: _Optional[int] = ..., ts: _Optional[int] = ..., kind: _Optional[str] = ..., snr: _Optional[float] = ..., rssi: _Optional[int] = ..., route_type: _Optional[int] = ..., payload_type: _Optional[int] = ..., path_len: _Optional[int] = ..., path: _Optional[str] = ..., payload_len: _Optional[int] = ..., payload_hex: _Optional[str] = ...) -> None: ...
+    path_hash_size: int
+    transport_code: str
+    scope: str
+    payload_ver: int
+    def __init__(self, id: _Optional[int] = ..., ts: _Optional[int] = ..., kind: _Optional[str] = ..., snr: _Optional[float] = ..., rssi: _Optional[int] = ..., route_type: _Optional[int] = ..., payload_type: _Optional[int] = ..., path_len: _Optional[int] = ..., path: _Optional[str] = ..., payload_len: _Optional[int] = ..., payload_hex: _Optional[str] = ..., path_hash_size: _Optional[int] = ..., transport_code: _Optional[str] = ..., scope: _Optional[str] = ..., payload_ver: _Optional[int] = ...) -> None: ...
 
 class QueryPacketsResponse(_message.Message):
     __slots__ = ("packets", "total")
